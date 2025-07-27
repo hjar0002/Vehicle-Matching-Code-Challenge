@@ -9,14 +9,17 @@ It is built to solve real-world ambiguity in car listings — where users often 
 ## 📂 Project Layout
 
 ```
-.
-├── main.py               # Entry point: loads DB, runs matching loop
-├── matcher.py            # Core extraction & scoring logic
-├── utils.py              # Helpers: n-grams, normalization, fuzzy match
-├── db.py                 # Database access, row-to-dict conversion
-├── vehicles.db           # SQLite database with vehicle + listing data
-├── inputs.txt            # Input descriptions to match
-└── FIELD_ALIASES.yaml    # (optional future improvement: external alias config)
+├── data.sql               # SQL schema and seed data for vehicle & listing tables
+├── db.py                  # Database utility: fetch lookup values, row-to-dict
+├── inputs.txt             # Free-text input descriptions to match
+├── logger.py              # Optional logging helper (not required to run)
+├── main.py                # Entry point: parses args, performs matching
+├── matcher.py             # Core logic: normalization, n-grams, field extraction, scoring
+├── README.md              # Documentation explaining algorithm and design
+├── READMEE-Requirements.md# Extra notes or breakdown (can be renamed/merged)
+├── setup_db.py            # Script to initialize the SQLite DB using data.sql
+├── utils.py               # Helpers for normalization, n-grams, fuzzy matching
+├── vehicles.db            # SQLite database with preloaded tables and data
 ```
 
 ---
